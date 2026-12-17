@@ -16,13 +16,33 @@
       <nav aria-label="Main navigation"><a href="support/">Support</a><a href="privacy/">Privacy</a></nav>
     </header>
     <main id="main">
+      <section class="card" id="challenge" hidden>
+        <h2>You've been challenged</h2>
+        <p>Open this on the iPhone or iPad where you play Prism Drop. You'll get the same pieces and a score to beat.</p>
+        <div class="actions"><a class="button" id="open-challenge" href="./">Open in Prism Drop</a></div>
+        <p>Button not working? Copy this code, then tap Paste in Challenges:<br><code id="challenge-code"></code></p>
+      </section>
       <p class="eyebrow">A little game from Sandybyte</p>
       <h1>Prism Drop</h1>
       <p class="lead">Drop. Merge. Stack.</p>
-      <p>Drop glowing prisms into the container, match two of a kind to merge them into something bigger, and chase the Prism Core before the stack overflows.</p>
+      <p>Drop glowing prisms into the container, match two of a kind to merge them into something bigger, and chase the rarest prisms before the stack overflows.</p>
       <div class="actions"><a class="button" href="https://apps.apple.com/app/apple-store/id6837503110?pt=129593134&amp;ct=sandybyte_web&amp;mt=8">View on the App Store</a> <a class="button" href="support/">Get help</a><a class="button secondary" href="privacy/">Privacy policy</a></div>
     </main>
     <footer><nav aria-label="Footer navigation"><a href="./">Home</a><a href="support/">Support</a><a href="privacy/">Privacy</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a></nav>© 2026 Sandybyte</footer>
   </div>
+  <script>
+    // A challenge link carries its code after the #, which browsers never send to this site.
+    (function () {
+      function show() {
+        var match = /^#c=([0-9A-HJKMNP-TV-Z]{18,120})$/i.exec(location.hash);
+        document.getElementById("challenge").hidden = !match;
+        if (!match) return;
+        document.getElementById("open-challenge").href = "prismdrop://c/" + match[1];
+        document.getElementById("challenge-code").textContent = match[1];
+      }
+      addEventListener("hashchange", show);
+      show();
+    })();
+  </script>
 </body>
 </html>
